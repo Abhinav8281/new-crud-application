@@ -3,48 +3,48 @@ import User from "../../../../models/User";
 
 // GET - fetch users from DB
 export async function GET() {
-  await connectDB()
+  await connectDB();
 
-  const users = await User.find()
+  const users = await User.find();
 
-  return Response.json(users)
+  return Response.json(users);
 }
 
 // POST - save user to DB
 export async function POST(req) {
-  await connectDB()
+  await connectDB();
 
-  const body = await req.json()
+  const body = await req.json();
 
-  const newUser = await User.create(body)
+  const newUser = await User.create(body);
 
   return Response.json({
     message: "User saved",
-    data: newUser
-  })
+    data: newUser,
+  });
 }
 
 // PUT (Update)
 export async function PUT(req) {
-  await connectDB()
-  const body = await req.json()
+  await connectDB();
+  const body = await req.json();
 
   const updatedUser = await User.findByIdAndUpdate(
     body.id,
     { name: body.name, email: body.email, phone: body.phone },
-    { new: true }
-  )
+    { new: true },
+  );
 
-  return Response.json(updatedUser)
+  return Response.json(updatedUser);
 }
 
 // DELETE
 export async function DELETE(req) {
-  await connectDB()
+  await connectDB();
 
-  const { id } = await req.json()
+  const { id } = await req.json();
 
-  await User.findByIdAndDelete(id)
+  await User.findByIdAndDelete(id);
 
-  return Response.json({ message: "User deleted" })
+  return Response.json({ message: "User deleted" });
 }
